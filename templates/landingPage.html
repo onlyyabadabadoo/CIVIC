@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CIVIC</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <style>
         * {
             user-select: none;
@@ -31,17 +32,20 @@
             justify-content: center;
             min-height: 100vh;
             margin: 0;
-            background-color: #F5F5EF;
+            background-color: transparent;
         }
 
 
 
         #mainArea {
+            position: relative;
             display: flex;
             flex-direction: row;
             align-items: stretch;
-            width: 100%;
+            width: 98%;
             height: calc(100vh - 20px);
+            z-index: 1;
+            background: transparent;
         }
 
         #logoArea {
@@ -52,7 +56,6 @@
             justify-content: center;
             height: calc(100vh-2px);
             box-sizing: border-box;
-            border: 2px solid black;
         }
 
         #buttonsArea {
@@ -100,6 +103,7 @@
             border: 2px solid black;
             box-sizing: border-box;
             height: calc(100vh-2px);
+            background-color: #F5F5EF ;
         }
 
         .buttons {
@@ -110,7 +114,7 @@
             height: 50px;
             border-radius: 12px;
             cursor: pointer;
-            gap:35px;
+            gap: 35px;
             padding: 0 35px;
         }
 
@@ -145,10 +149,19 @@
             text-transform: lowercase;
             letter-spacing: 3px;
         }
+
+        #mapBackground {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
     </style>
 </head>
 
 <body>
+    <div id="mapBackground"></div>
     <div id="mainArea">
         <div id="logoArea">
             <div id="logo">
@@ -181,6 +194,23 @@
     </div>
 
 
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
 </body>
+
+
+<script>
+    const map = L.map('mapBackground', {
+        zoomControl: true,
+        scrollWheelZoom: true
+    }).setView([26.8518687, 80.9713482], 16) //will hve to add userlocation, hardcoded for testing
+
+    
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+</script>
 
 </html>
