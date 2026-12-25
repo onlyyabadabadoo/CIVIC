@@ -1,13 +1,128 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CIVIC</title>
+    <style>
+        @font-face {
+            font-family: Manrope;
+            src: url('static/fonts/Manrope-VariableFont_wght.ttf') format('truetype');
+        }
+
+        @font-face {
+            font-family: ShortStack;
+            src: url('static/fonts/ShortStack-Regular.ttf') format('truetype');
+        }
+
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #F5F5EF;
+        }
+
+
+
+        #mainArea {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            width: 90%;
+            min-height: 500px;
+            transform: translateY(-50px);
+        }
+
+        #logoArea {
+            flex: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center
+        }
+
+        #buttonsArea {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        #logo {
+            font-size: 200px;
+            font-weight: bold;
+            color: #174B3A;
+            border: 2px solid rgba(0, 0, 0, 0);
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #tagline {
+            font-size: 15px;
+            color: #555B55;
+            letter-spacing: 2px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: -20px;
+            text-transform: lowercase;
+            max-width: 1000px;
+            font-family: 'ShortStack';
+        }
+
+        #buttonsArea {
+            gap: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 300px;
+            height: 50px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+    </style>
 </head>
+
 <body>
-    <h2>welcome to,</h2>
-    <h1>CIVIC</h1>
-    <h3>a better city starts with you-</h3>
+    <div id="mainArea">
+        <div id="logoArea">
+            <div id="logo">
+                <div id="logo">c i v i c</div>
+            </div>
+
+
+            <div id="tagline">
+                <h3>a platform where citizens come together to identify problems, share ideas, report issues, and create
+                    meaningful change in the communities they call home.</h3>
+            </div>
+        </div>
+
+        <div id="buttonsArea">
+            <button id="signIn" class="buttons">SIGN IN</button>
+            <button id="signUp" class="buttons">SIGN UP</button>
+        </div>
+
+    </div>
+
+
 </body>
+
 </html>
