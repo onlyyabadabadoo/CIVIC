@@ -6,6 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CIVIC</title>
     <style>
+        * {
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
         @font-face {
             font-family: Manrope;
             src: url('static/fonts/Manrope-VariableFont_wght.ttf') format('truetype');
@@ -81,22 +88,57 @@
         }
 
         #buttonsArea {
-            gap: 30px;
+            gap: 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            border: 2px solid black;
+            height: (100vh-20px);
         }
 
         .buttons {
             display: flex;
-            flex-direction: column;
+            flex-direction: row;
             align-items: center;
-            justify-content: center;
             width: 300px;
             height: 50px;
             border-radius: 12px;
             cursor: pointer;
+            gap:35px;
+            padding: 0 35px;
+        }
+
+        .buttons img {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+            flex-shrink: 0
+        }
+
+
+        #orText {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #777D75;
+            font-size: 13px;
+        }
+
+        #orText::before,
+        #orText::after {
+            content: "";
+            width: 150px;
+            height: 1px;
+            background-color: #D5D8CF;
+        }
+
+        #loginHeading {
+            color: #555B55;
+            font-size: 50px;
+            font-weight: 1000;
+            text-transform: lowercase;
+            letter-spacing: 3px;
         }
     </style>
 </head>
@@ -116,8 +158,19 @@
         </div>
 
         <div id="buttonsArea">
-            <button id="signIn" class="buttons">SIGN IN</button>
-            <button id="signUp" class="buttons">SIGN UP</button>
+            <div id="loginHeading">GET STARTED</div>
+            <button id="googleLoginBtn" class="buttons">
+                <img src="static/images/googleIcon.png">
+                GOOGLE LOGIN</button>
+            <span id="orText">OR</span>
+            <button id="githubLoginBtn" class="buttons">
+                <img src="static/images/githubIcon.png">
+                GITHUB LOGIN</button>
+            <button id="hcbLoginBtn" class="buttons">
+                <img src="static/images/hackclubIcon.png">
+                HACKCLUB LOGIN</button>
+
+            <div></div>
         </div>
 
     </div>
