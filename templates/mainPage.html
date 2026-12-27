@@ -84,6 +84,31 @@
             width: 100%;
             height: 100%;
         }
+
+        #searchBarArea {
+            width: 500px;
+            height: 50px;
+            position: fixed;
+            top: 15px;
+            left: 80px;
+            border: 1px solid black;
+            border-radius: 20px;
+            background-color: #F5F5EF;
+        }
+
+        #searchInput {
+            box-sizing: border-box;
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: transparent;
+            border-radius: 20px;
+            text-align: left;
+            font-size: 20px;
+            padding-left: 15px;
+            user-select: text;
+            -webkit-user-select: text;
+        }
     </style>
 </head>
 
@@ -101,6 +126,10 @@
         <div id="coordsArea"></div>
     </div>
 
+    <div id="searchBarArea">
+        <input id="searchInput" placeholder="Search location">
+    </div>
+
 
 
 
@@ -108,10 +137,16 @@
 </body>
 
 <script>
+
+
+    let coordinatesLat = 26.8518687
+    let coordinatesLng = 80.9713482
+
+
     const map = L.map('mapArea', {
         zoomControl: true,
         scrollWheelZoom: true
-    }).setView([26.8518687, 80.9713482], 16)
+    }).setView([coordinatesLat, coordinatesLng], 16)
 
 
 
@@ -119,25 +154,85 @@
         attribution: '&copy; OpenStreetMap contributors'
     }).addTo(map);
 
-    L.circleMarker([26.8518687, 80.9713482], {
-        radius: 8,
-        color: "#FFFFFF",
-        weight: 3,
-        fillColor: "#4285F4",
-        fillOpacity: 1
-    }).addTo(map);
+    let userMarker;
+    let accuracyCircle;
+
+    function getUserLocation() {
+        if (!navigator.geolocation) {
+            alert("Geolocaion is not supported by your browser.")
+            return
+        }
+
+        navigator.geolocation.getCurrentPosition(
+            function (position) {
+                coordinatesLat = position.coords.latitude
+                coordinatesLng = position.coords.longitude
+
+                const accuracy = position.coords.accuracy
 
 
-    L.circle([26.8518687, 80.9713482], {
-        radius: 30,
-        color: "#4285F4",
-        weight: 1,
-        fillColor: "#4285F4",
-        fillOpacity: 0.12
-    }).addTo(map);
+
+                map.flyTo([coordinatesLat, coordinatesLng], 16)
 
 
+                if (userMarker) {
+                    map.removeLayer(userMarker)
+                }
 
+                if (accuracyCircle) {
+                    map.removeLayer(accuracyCircle)
+                }
+
+                userMarker = L.circleMarker(
+                    [coordinatesLat, coordinatesLng],
+                    {
+                        radius: 8,
+                        color: "#FFFFFF",
+                        weight: 3,
+                        fillColor: "#4285F4",
+                        fillOpacity: 1
+                    }
+                ).addTo(map);
+
+                accuracyCircle = L.circle(
+                    [coordinatesLat, coordinatesLng],
+                    {
+                        radius: accuracy,
+                        color: "#4285F4",
+                        weight: 1,
+                        fillColor: "#4285F4",
+                        fillOpacity: 0.12
+                    }
+                ).addTo(map);
+
+            },
+
+            function (error) {
+                switch (error.code) {
+                    case error.PERMISSION_DENIED:
+                        alert("Please allow location access.")
+                        break
+
+
+                    case error.POSITION_UNAVAILABLE:
+                        alert("Your location is currently unavailable.")
+                        break
+
+
+                    case error.TIMEOUT:
+                        alert("Location request timeout.")
+                }
+            },
+
+            {
+                enableHighAccuracy: true,
+                timeout: 15000,
+                maximumAge: 0
+            }
+        )
+    }
+
+    getUserLocation();
 
 
     let redmarker;
