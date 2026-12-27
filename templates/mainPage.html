@@ -9,6 +9,13 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
     <style>
+        * {
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
         body {
             display: flex;
             flex-direction: column;
@@ -26,11 +33,73 @@
             height: 100%;
             z-index: 0;
         }
+
+
+        #openIssueBtn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: none;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            width: 150px;
+            height: 50px;
+            background-color: #E87545;
+            border: 1px solid black;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: 400;
+            transition: transform 0.2s ease;
+            cursor: pointer;
+        }
+
+        #openIssueBtn:hover {
+            transform: translateX(-20%) scale(1.05);
+        }
+
+
+        #locationDetailsArea {
+            width: 400px;
+            height: 600px;
+            position: fixed;
+            left: 20px;
+            bottom: 40px;
+            border: 1px solid black;
+            border-radius: 12px;
+            background-color: #F5F5EF;
+            display: none;
+        }
+
+        #closeIconArea {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+        }
+
+        #closeIconArea img {
+            width: 100%;
+            height: 100%;
+        }
     </style>
 </head>
 
 <body>
     <div id="mapArea"></div>
+
+
+    <button id="openIssueBtn">OPEN ISSUE</button>
+    <div id="locationDetailsArea">
+        <div id="closeIconArea">
+            <img src="static/images/closeIcon.png">
+        </div>
+
+
+        <div id="coordsArea"></div>
+    </div>
 
 
 
@@ -68,8 +137,13 @@
     }).addTo(map);
 
 
-    let redmarker;
 
+
+
+    let redmarker;
+    const openIssueBtn = document.getElementById("openIssueBtn")
+    const locationDetailsArea = document.getElementById("locationDetailsArea")
+    const closeBtn = document.getElementById("closeIconArea")
 
     map.on('click', function (e) {
         const lat = e.latlng.lat;
@@ -77,27 +151,42 @@
 
         console.log("Latitude:", lat);
         console.log("Longitude:", lng);
+        openIssueBtn.style.display = "flex"
+        locationDetailsArea.style.display = "flex"
+
+        closeBtn.addEventListener("click", () => {
+            locationDetailsArea.style.display = "none";
+            openIssueBtn.style.display = "none";
+
+            if (redmarker) {
+                map.removeLayer(redmarker);
+                redmarker = null;
+            }
+        });
 
 
-        if(redmarker) {
+        if (redmarker) {
             map.removeLayer(redmarker)
+
         }
 
 
 
-        
+
         redmarker = L.marker([lat, lng], {
             icon: L.icon({
                 iconUrl: "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png",
                 shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
                 iconSize: [25, 41],
-                iconAnchor: [12, 41], 
-                popupAnchor: [1, -34], 
+                iconAnchor: [12, 41],
+                popupAnchor: [1, -34],
                 shadowSize: [41, 41]
             })
-        }). addTo(map);
+        }).addTo(map);
 
     })
+
+
 
 
 </script>
