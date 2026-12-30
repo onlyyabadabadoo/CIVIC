@@ -109,6 +109,32 @@
             user-select: text;
             -webkit-user-select: text;
         }
+
+        #searchResults {
+            display: none;
+            max-height: 300px;
+            overflow-y: auto;
+
+            background-color: #F5F5EF;
+            border-top: 1px solid #D5D8CF;
+            border-radius: 0 0 18px 18px;
+
+            scrollbar-width: thin;
+            scrollbar-color: #A5AAA0 #F5F5EF;
+        }
+
+        .searchResult {
+            padding: 12px 15px;
+            font-size: 16px;
+            cursor: pointer;
+            border-bottom: 1px solid #D5D8CF;
+            color: #555B55;
+            transition: background-color 0.15s ease;
+        }
+
+        .searchResult:hover {
+            background-color: #E8E9DF;
+        }
     </style>
 </head>
 
@@ -127,7 +153,9 @@
     </div>
 
     <div id="searchBarArea">
-        <input id="searchInput" placeholder="Search location">
+        <input id="searchInput" placeholder="Search location" type="text">
+
+        <div id="searchResults"></div>
     </div>
 
 
@@ -235,6 +263,80 @@
     getUserLocation();
 
 
+    const searchInput = document.getElementById("searchInput")
+    const searchResults = document.getElementById("searchResults")
+
+    async function searchLocation(query) {
+        searchResults.innerHTML = "Searching..."
+        searchResults.style.display = "block"
+
+        try {
+            const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=10&lang=en`;
+
+            const response = await fetch(url)
+
+            if (!response.ok) {
+                throw new Error("Search request failed")
+            }
+
+            const data = await response.json();
+
+
+            searchResults.innerHTML = ""
+
+            if (data.features.length === 0) {
+                searchResults.innerHTML = "No locations found";
+                return
+            }
+
+            data.features.forEach(place => {
+                const result = document.createElement("div")
+
+                result.className = "searchResult"
+                const properties = place.properties
+
+                result.textContent = [
+                    properties.name,
+                    properties.street,
+                    properties.city || properties.district,
+                    properties.state
+                ].filter(Boolean).join(", ");
+
+
+                result.addEventListener("click", () => {
+                    const [lng, lat] = place.geometry.coordinates;
+
+                    coordinatesLat = lat;
+                    coordinatesLng = lng
+                    map.flyTo([lat, lng], 16)
+
+                    searchResults.style.display = "none"
+                })
+
+                searchResults.appendChild(result)
+
+            })
+        } catch (error) {
+            searchResults.innerHTML = 'Unable to search. Try again.'
+        }
+    }
+
+    searchInput.addEventListener('keydown', (e) => {
+        if (e.key === "Enter") {
+            const query = searchInput.value.trim()
+
+            if (query.length >= 2) {
+                searchLocation(query)
+            }
+        }
+    })
+
+    document.addEventListener("click", (e) => {
+        if (!document.getElementById("searchBarArea").contains(e.target)) {
+            searchResults.style.display = "none"
+        }
+    })
+
     let redmarker;
     const openIssueBtn = document.getElementById("openIssueBtn")
     const locationDetailsArea = document.getElementById("locationDetailsArea")
@@ -280,9 +382,6 @@
         }).addTo(map);
 
     })
-
-
-
 
 </script>
 
