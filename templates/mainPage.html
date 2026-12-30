@@ -184,6 +184,7 @@
 
     let userMarker;
     let accuracyCircle;
+    let selectedBoundary
 
     function getUserLocation() {
         if (!navigator.geolocation) {
@@ -303,7 +304,7 @@
                 ].filter(Boolean).join(", ");
 
 
-                result.addEventListener("click", () => {
+                result.addEventListener("click", async () => {
                     const [lng, lat] = place.geometry.coordinates;
 
                     coordinatesLat = lat;
@@ -311,6 +312,59 @@
                     map.flyTo([lat, lng], 16)
 
                     searchResults.style.display = "none"
+
+                    if (selectedBoundary) {
+                        map.removeLayer(selectedBoundary)
+                        selectedBoundary = null
+                    }
+
+                    try {
+                        const boundaryURL =
+                            `https://nominatim.openstreetmap.org/search?` +
+                            `format=geojson&q=${encodeURIComponent(
+                                result.textContent
+                            )}&polygon_geojson=1&Limit=1`
+
+
+                        const response = await fetch(boundaryURL)
+
+                        if (!response.ok) {
+                            throw new Error("Boundary request failed")
+                        }
+
+
+                        const data = await response.json()
+
+                        if (data.features.length === 0) {
+                            console.log("No geographical boundary found.")
+                            return
+                        }
+
+                        const boundary = data.features[0]
+
+                        if (
+                            boundary.geometry.type !== "Polygon" &&
+                            boundary.geometry.type !== "MultiPolygon"
+                        ) {
+                            return
+                        }
+
+                        selectedBoundary = L.geoJSON(boundary, {
+                            style: {
+                                color: "#E87545",
+                                weight: 3,
+                                fillColor: "#E87545",
+                                fillOpacity: 0.12
+                            }
+                        }).addTo(map)
+
+                        map.fitBounds(selectedBoundary, getBounds(), {
+                            padding: [40, 40]
+                        })
+                    } catch (error) {
+                        console.error("Boundry lookup failed:", error)
+                    }
+
                 })
 
                 searchResults.appendChild(result)
