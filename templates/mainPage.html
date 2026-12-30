@@ -358,7 +358,7 @@
                             }
                         }).addTo(map)
 
-                        map.fitBounds(selectedBoundary, getBounds(), {
+                        map.fitBounds(selectedBoundary.getBounds(), {
                             padding: [40, 40]
                         })
                     } catch (error) {
@@ -377,20 +377,41 @@
 
     let searchTimeout;
 
-    searchInput.addEventListener('keydown', (e) => {
+    searchInput.addEventListener('input', () => {
        const query = searchInput.value.trim();
 
        clearTimeout(searchTimeout)
 
        if(query.length < 2) {
         searchResults.innerHTML = "";
-        searchResults.stle.display = "none";
+        searchResults.style.display = "none";
         return
        }
 
        searchTimeout = setTimeout (() => {
         searchLocation(query)
        }, 400)
+    })
+
+    searchInput.addEventListener("keydown", async (e) => {
+        if(e.key === "Enter") {
+            e.preventDefault();
+            const query = searchInput.value.trim()
+
+            if(query.length < 2) {
+                return
+            }
+
+            clearTimeout(searchTimeout)
+
+            await searchLocation(query)
+
+            const firstResult = searchResults.querySelector(".searchResult")
+
+            if(firstResult) {
+                firstResult.click()
+            }
+        }
     })
 
     document.addEventListener("click", (e) => {
