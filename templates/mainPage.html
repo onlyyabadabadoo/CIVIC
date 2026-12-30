@@ -375,14 +375,22 @@
         }
     }
 
-    searchInput.addEventListener('keydown', (e) => {
-        if (e.key === "Enter") {
-            const query = searchInput.value.trim()
+    let searchTimeout;
 
-            if (query.length >= 2) {
-                searchLocation(query)
-            }
-        }
+    searchInput.addEventListener('keydown', (e) => {
+       const query = searchInput.value.trim();
+
+       clearTimeout(searchTimeout)
+
+       if(query.length < 2) {
+        searchResults.innerHTML = "";
+        searchResults.stle.display = "none";
+        return
+       }
+
+       searchTimeout = setTimeout (() => {
+        searchLocation(query)
+       }, 400)
     })
 
     document.addEventListener("click", (e) => {
